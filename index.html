@@ -4,29 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Asila Bozorova — Portfolio</title>
+    <title>Asila Bozorova — Shaxsiy Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <style>
+        /* ============ DESIGN TOKENS ============ */
         :root {
-            --cream: #FFF8F2;
-            --cream-soft: #FFFCF9;
-            --pink: #FFD9E7;
-            --pink-deep: #FF9DC4;
-            --lilac: #E7D9FF;
-            --lilac-deep: #B79BF0;
-            --peach: #FFE2C9;
-            --plum: #3A2A4D;
-            --plum-soft: #6E5A82;
+            --cream: #FFFBF8;
+            --blush: #F8DEE4;
+            --blush-deep: #EFC2CC;
+            --lavender: #E9E0F5;
+            --sand: #F4ECE1;
+            --plum: #5B4258;
+            --plum-soft: #83687D;
+            --rose-gold: #C98CA0;
+            --rose-gold-d: #B76F87;
+            --ink: #4A3B47;
+            --ink-soft: #93818E;
             --white: #FFFFFF;
-            --shadow: 0 20px 45px -20px rgba(183, 129, 190, 0.35);
-            --shadow-soft: 0 10px 30px -15px rgba(183, 129, 190, 0.28);
-            --radius-lg: 32px;
-            --radius-md: 22px;
+
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Manrope', sans-serif;
+
+            --radius-lg: 28px;
+            --radius-md: 20px;
             --radius-sm: 14px;
+
+            --shadow-soft: 0 10px 30px rgba(180, 140, 160, 0.14);
+            --shadow-card: 0 8px 24px rgba(150, 110, 130, 0.10);
+            --shadow-hover: 0 18px 40px rgba(180, 120, 150, 0.22);
         }
 
         * {
@@ -40,21 +49,22 @@
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: var(--font-body);
             background: var(--cream);
-            color: var(--plum);
+            color: var(--ink);
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        h1,
-        h2,
-        h3,
-        h4 {
-            font-family: 'Fraunces', serif;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            color: var(--plum);
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
         }
 
         a {
@@ -67,31 +77,22 @@
         }
 
         img {
-            max-width: 100%;
             display: block;
+            max-width: 100%;
         }
 
-        button {
-            font-family: inherit;
-            cursor: pointer;
-            border: none;
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 32px;
         }
 
         ::selection {
-            background: var(--pink-deep);
-            color: #fff;
+            background: var(--blush-deep);
+            color: var(--plum);
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-
-        /* ---------- decorative blobs ---------- */
+        /* subtle grain-free ambient blobs used across sections */
         .blob {
             position: absolute;
             border-radius: 50%;
@@ -101,165 +102,207 @@
             pointer-events: none;
         }
 
-        /* ---------- Nav ---------- */
+        /* ============ SCROLL REVEAL ============ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(.2, .7, .2, 1), transform 0.9s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-stagger.in-view .stagger-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        /* ============ IMAGE PLACEHOLDER ZONES ============ */
+        /* Universal "photo slot" — replace the <img class="ph-img"> src attribute
+     with the real photo later. object-fit:cover makes any image fit neatly. */
+        .photo-slot {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(150deg, var(--blush) 0%, var(--lavender) 55%, var(--sand) 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: inset 0 0 0 1px rgba(199, 140, 160, 0.15), var(--shadow-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .photo-slot .ph-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .photo-slot .ph-icon {
+            width: 26%;
+            height: 26%;
+            opacity: 0.38;
+            color: var(--rose-gold-d);
+        }
+
+        .photo-slot.round {
+            border-radius: 50%;
+        }
+
+        .photo-slot.soft {
+            border-radius: var(--radius-md);
+        }
+
+        .photo-slot.soft-sm {
+            border-radius: var(--radius-sm);
+        }
+
+        /* ============ NAV ============ */
         header {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             z-index: 100;
-            display: flex;
-            justify-content: center;
-            padding: 18px 24px;
-            transition: padding .35s ease;
+            background: rgba(255, 251, 248, 0.72);
+            backdrop-filter: blur(14px) saturate(140%);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+            border-bottom: 1px solid rgba(199, 140, 160, 0.14);
+            transition: box-shadow .3s ease;
         }
 
-        .nav-pill {
+        header.scrolled {
+            box-shadow: 0 6px 24px rgba(180, 140, 160, 0.10);
+        }
+
+        nav.wrap {
             display: flex;
             align-items: center;
-            gap: 6px;
-            background: rgba(255, 252, 249, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(183, 155, 240, 0.18);
-            border-radius: 100px;
-            padding: 8px;
-            box-shadow: var(--shadow-soft);
-            max-width: calc(100vw - 32px);
+            justify-content: space-between;
+            height: 76px;
         }
 
-        .nav-logo {
-            font-family: 'Fraunces', serif;
-            font-style: italic;
-            font-weight: 500;
-            font-size: 1.05rem;
-            padding: 6px 16px;
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
             color: var(--plum);
-            white-space: nowrap;
+            letter-spacing: 0.3px;
+        }
+
+        .logo span {
+            color: var(--rose-gold-d);
         }
 
         .nav-links {
             display: flex;
-            align-items: center;
-            gap: 2px;
+            gap: 34px;
         }
 
         .nav-links a {
-            display: block;
-            font-size: 0.86rem;
-            font-weight: 600;
-            padding: 9px 15px;
-            border-radius: 100px;
+            font-size: 0.92rem;
+            font-weight: 500;
             color: var(--plum-soft);
-            transition: color .25s ease, background .25s ease;
-            white-space: nowrap;
+            position: relative;
+            padding: 6px 0;
+            transition: color .25s ease;
         }
 
-        .nav-links a:hover,
-        .nav-links a:focus-visible {
-            color: var(--plum);
-            background: var(--pink);
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--rose-gold), var(--lavender));
+            border-radius: 2px;
+            transition: width .3s ease;
         }
 
-        .nav-links a.active {
+        .nav-links a:hover {
             color: var(--plum);
-            background: linear-gradient(135deg, var(--pink), var(--lilac));
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         .nav-toggle {
             display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
             background: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            align-items: center;
-            justify-content: center;
+            border: none;
+            padding: 8px;
         }
 
-        .nav-toggle span,
-        .nav-toggle span::before,
-        .nav-toggle span::after {
-            content: '';
-            display: block;
-            width: 18px;
+        .nav-toggle span {
+            width: 22px;
             height: 2px;
             background: var(--plum);
             border-radius: 2px;
-            position: relative;
             transition: all .3s ease;
         }
 
-        .nav-toggle span::before {
-            position: absolute;
-            top: -6px;
+        /* ============ BUTTONS ============ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 14px 30px;
+            border-radius: 100px;
+            cursor: pointer;
+            border: none;
+            transition: transform .3s cubic-bezier(.2, .8, .3, 1.2), box-shadow .3s ease, background .3s ease;
         }
 
-        .nav-toggle span::after {
-            position: absolute;
-            top: 6px;
+        .btn-primary {
+            background: linear-gradient(120deg, var(--rose-gold), var(--rose-gold-d));
+            color: var(--white);
+            box-shadow: 0 10px 24px rgba(201, 140, 160, 0.38);
         }
 
-        .nav-toggle.open span {
-            background: transparent;
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(201, 140, 160, 0.48);
         }
 
-        .nav-toggle.open span::before {
-            top: 0;
-            transform: rotate(45deg);
-            background: var(--plum);
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--plum);
+            border: 1.5px solid rgba(199, 140, 160, 0.35);
         }
 
-        .nav-toggle.open span::after {
-            top: 0;
-            transform: rotate(-45deg);
-            background: var(--plum);
+        .btn-ghost:hover {
+            background: var(--white);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-card);
         }
 
-        @media (max-width:820px) {
-            .nav-links {
-                position: fixed;
-                top: 78px;
-                left: 16px;
-                right: 16px;
-                flex-direction: column;
-                align-items: stretch;
-                background: var(--cream-soft);
-                border-radius: 24px;
-                padding: 10px;
-                box-shadow: var(--shadow);
-                gap: 2px;
-                opacity: 0;
-                transform: translateY(-12px);
-                pointer-events: none;
-                transition: all .3s ease;
-            }
-
-            .nav-links.open {
-                opacity: 1;
-                transform: translateY(0);
-                pointer-events: auto;
-            }
-
-            .nav-links a {
-                text-align: center;
-                padding: 12px;
-            }
-
-            .nav-toggle {
-                display: flex;
-            }
+        .btn-small {
+            padding: 10px 22px;
+            font-size: 0.82rem;
         }
 
+        /* ============ SECTION SCAFFOLDING ============ */
         section {
             position: relative;
-            padding: 120px 24px 40px;
-            max-width: 1180px;
-            margin: 0 auto;
-        }
-
-        .section-inner {
-            position: relative;
-            z-index: 1;
+            padding: 120px 0;
+            overflow: hidden;
         }
 
         .eyebrow {
@@ -268,1193 +311,1280 @@
             gap: 8px;
             font-size: 0.78rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
-            color: var(--lilac-deep);
+            color: var(--rose-gold-d);
             margin-bottom: 14px;
         }
 
         .eyebrow::before {
-            content: '';
+            content: "";
             width: 22px;
-            height: 2px;
-            background: var(--pink-deep);
-            border-radius: 2px;
+            height: 1.5px;
+            background: var(--rose-gold-d);
+            display: inline-block;
         }
 
         .section-title {
-            font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-            margin-bottom: 14px;
+            font-family: var(--font-display);
+            font-size: clamp(2.1rem, 4vw, 2.9rem);
+            font-weight: 600;
+            color: var(--plum);
+            margin-bottom: 18px;
+            letter-spacing: 0.2px;
         }
 
-        .section-desc {
-            color: var(--plum-soft);
-            font-size: 1.02rem;
+        .section-sub {
             max-width: 560px;
-            line-height: 1.6;
-            margin-bottom: 52px;
+            color: var(--ink-soft);
+            font-size: 1.02rem;
+            line-height: 1.7;
         }
 
-        /* ---------- reveal ---------- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity .7s ease, transform .7s ease;
+        .section-head {
+            margin-bottom: 64px;
         }
 
-        .reveal.in {
-            opacity: 1;
-            transform: translateY(0);
+        .section-head.center {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .reveal-stagger>* {
-            transition-delay: calc(var(--i, 0) * 70ms);
+        .section-head.center .section-sub {
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        /* ---------- Hero ---------- */
+        /* ============ HERO ============ */
         .hero {
             min-height: 100vh;
             display: flex;
             align-items: center;
-            padding-top: 140px;
-            padding-bottom: 60px;
+            padding-top: 110px;
+        }
+
+        .hero .blob-a {
+            width: 420px;
+            height: 420px;
+            background: var(--blush);
+            top: -120px;
+            right: -100px;
+        }
+
+        .hero .blob-b {
+            width: 340px;
+            height: 340px;
+            background: var(--lavender);
+            bottom: -100px;
+            left: -120px;
         }
 
         .hero-grid {
+            position: relative;
+            z-index: 2;
             display: grid;
             grid-template-columns: 1.15fr 0.85fr;
-            gap: 40px;
             align-items: center;
+            gap: 60px;
             width: 100%;
         }
 
-        .hero-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--white);
-            border: 1px solid rgba(183, 155, 240, 0.25);
-            padding: 8px 16px 8px 8px;
-            border-radius: 100px;
-            font-size: 0.82rem;
+        .hero-eyebrow {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--rose-gold-d);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-name {
+            font-family: var(--font-display);
             font-weight: 600;
-            color: var(--plum-soft);
-            box-shadow: var(--shadow-soft);
-            margin-bottom: 26px;
+            font-size: clamp(3rem, 7vw, 5.6rem);
+            line-height: 1.02;
+            color: var(--plum);
+            letter-spacing: 0.2px;
         }
 
-        .hero-kicker .dot {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--pink-deep), var(--lilac-deep));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.6rem, 6vw, 4.6rem);
-            line-height: 1.03;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 em {
+        .hero-name em {
             font-style: italic;
-            background: linear-gradient(135deg, var(--pink-deep), var(--lilac-deep));
+            background: linear-gradient(100deg, var(--rose-gold-d), var(--plum));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
 
-        .hero p {
-            font-size: 1.12rem;
-            color: var(--plum-soft);
-            max-width: 480px;
-            line-height: 1.65;
-            margin-bottom: 34px;
+        .hero-underline {
+            width: 150px;
+            height: 10px;
+            margin: 14px 0 26px;
+        }
+
+        .hero-tagline {
+            font-size: 1.15rem;
+            line-height: 1.75;
+            color: var(--ink-soft);
+            max-width: 460px;
+            margin-bottom: 38px;
+            font-weight: 400;
         }
 
         .hero-actions {
             display: flex;
-            gap: 14px;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 15px 28px;
-            border-radius: 100px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease, background .3s ease;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--pink-deep), var(--lilac-deep));
-            color: #fff;
-            box-shadow: 0 14px 30px -12px rgba(183, 105, 190, 0.55);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 18px 34px -10px rgba(183, 105, 190, 0.6);
-        }
-
-        .btn-ghost {
-            background: var(--white);
-            color: var(--plum);
-            border: 1px solid rgba(183, 155, 240, 0.3);
-        }
-
-        .btn-ghost:hover {
-            transform: translateY(-3px);
-            background: var(--pink);
-        }
-
-        .hero-visual {
+        .hero-photo-wrap {
             position: relative;
-            aspect-ratio: 1/1;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .hero-blob-wrap {
-            position: relative;
-            width: 88%;
-            aspect-ratio: 1/1;
-        }
-
-        .morph {
+        .hero-photo-ring {
             position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, var(--pink) 0%, var(--lilac) 55%, var(--peach) 100%);
-            animation: morph 9s ease-in-out infinite;
-            box-shadow: var(--shadow);
-        }
-
-        @keyframes morph {
-
-            0%,
-            100% {
-                border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
-            }
-
-            34% {
-                border-radius: 65% 35% 40% 60% / 55% 65% 35% 45%;
-            }
-
-            67% {
-                border-radius: 35% 65% 55% 45% / 40% 55% 45% 60%;
-            }
-        }
-
-        .hero-avatar {
-            position: absolute;
-            inset: 8%;
+            width: 290px;
+            height: 290px;
             border-radius: 50%;
-            background: var(--white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Fraunces', serif;
-            font-size: 5rem;
-            font-weight: 600;
-            color: var(--pink-deep);
-            box-shadow: inset 0 0 0 1px rgba(183, 155, 240, 0.15);
+            border: 1.5px dashed rgba(199, 140, 160, 0.45);
+            animation: spin 40s linear infinite;
         }
 
-        .float-chip {
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-photo {
+            width: 250px;
+            height: 250px;
+        }
+
+        .hero-photo .ph-icon {
+            width: 22%;
+            height: 22%;
+        }
+
+        .hero-sparkle {
             position: absolute;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--rose-gold-d);
             background: var(--white);
-            border-radius: 18px;
-            padding: 10px 16px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            box-shadow: var(--shadow-soft);
+            padding: 9px 16px;
+            border-radius: 100px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .sparkle-1 {
+            top: 6%;
+            right: 2%;
+        }
+
+        .sparkle-2 {
+            bottom: 8%;
+            left: 0%;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 34px;
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
+            flex-direction: column;
             align-items: center;
             gap: 8px;
-            animation: float 5s ease-in-out infinite;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ink-soft);
         }
 
-        .float-chip.c1 {
-            top: 2%;
-            right: -4%;
-            animation-delay: 0s;
+        .scroll-cue .line {
+            width: 1px;
+            height: 34px;
+            background: linear-gradient(var(--rose-gold-d), transparent);
+            animation: scrolldown 1.8s ease-in-out infinite;
         }
 
-        .float-chip.c2 {
-            bottom: 6%;
-            left: -8%;
-            animation-delay: 1.4s;
-        }
-
-        .float-chip.c3 {
-            bottom: -2%;
-            right: 8%;
-            animation-delay: 2.6s;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
+        @keyframes scrolldown {
+            0% {
+                transform: scaleY(0.3);
+                transform-origin: top;
+                opacity: 0.4;
             }
 
             50% {
-                transform: translateY(-12px);
+                transform: scaleY(1);
+                transform-origin: top;
+                opacity: 1;
+            }
+
+            100% {
+                transform: scaleY(0.3);
+                transform-origin: bottom;
+                opacity: 0.4;
             }
         }
 
-        @media (max-width:900px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-visual {
-                order: -1;
-                max-width: 340px;
-                margin: 0 auto;
-            }
-
-            .hero {
-                text-align: left;
-                padding-top: 120px;
-            }
+        /* ============ ABOUT ============ */
+        .about {
+            background: linear-gradient(180deg, var(--cream), var(--sand) 60%, var(--cream));
         }
 
-        /* ---------- generic cards ---------- */
+        .about .blob-c {
+            width: 360px;
+            height: 360px;
+            background: var(--blush);
+            top: 10%;
+            left: -140px;
+        }
+
+        .about-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 0.7fr 1.3fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-photo {
+            width: 100%;
+            aspect-ratio: 4/5;
+            max-width: 320px;
+        }
+
+        .about-photo .ph-icon {
+            width: 20%;
+            height: 20%;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--ink);
+            margin-bottom: 20px;
+        }
+
+        .about-text p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .about-tags span {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--plum);
+            background: var(--white);
+            border: 1px solid rgba(199, 140, 160, 0.25);
+            padding: 9px 18px;
+            border-radius: 100px;
+            box-shadow: var(--shadow-card);
+        }
+
+        /* ============ GENERIC CARD GRID ============ */
         .card {
             background: var(--white);
             border-radius: var(--radius-md);
-            box-shadow: var(--shadow-soft);
-            border: 1px solid rgba(183, 155, 240, 0.12);
+            padding: 26px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255, 255, 255, 0.6);
             transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease;
+            text-align: center;
         }
 
         .card:hover {
             transform: translateY(-8px);
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-hover);
         }
 
-        /* ---------- About ---------- */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+        .card .photo-slot {
+            width: 104px;
+            height: 104px;
+            margin: 0 auto 20px;
         }
 
-        .about-lead {
-            grid-column: 1 / -1;
-            background: linear-gradient(135deg, var(--pink), var(--lilac));
-            border-radius: var(--radius-lg);
-            padding: 40px;
-            display: flex;
-            align-items: center;
-            gap: 28px;
-            box-shadow: var(--shadow);
-        }
-
-        .about-lead .badge {
-            flex-shrink: 0;
-            width: 74px;
-            height: 74px;
-            border-radius: 50%;
-            background: var(--white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-
-        .about-lead p {
-            font-size: 1.08rem;
+        .card h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
             color: var(--plum);
-            line-height: 1.6;
-        }
-
-        .about-item {
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .about-item .icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: var(--peach);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
             margin-bottom: 6px;
         }
 
-        .about-item h3 {
+        .card .role {
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--rose-gold-d);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card p.desc {
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+
+        /* Family */
+        .family {}
+
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        /* Groupmates */
+        .groupmates {
+            background: linear-gradient(180deg, var(--cream), var(--lavender) 45%, var(--cream));
+        }
+
+        .groupmates .blob-d {
+            width: 380px;
+            height: 380px;
+            background: var(--sand);
+            bottom: -10%;
+            right: -150px;
+        }
+
+        .group-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .group-grid .card {
+            padding: 22px 18px;
+        }
+
+        .group-grid .photo-slot {
+            width: 84px;
+            height: 84px;
+            margin-bottom: 16px;
+        }
+
+        .group-grid h3 {
             font-size: 1.15rem;
         }
 
-        .about-item p {
-            color: var(--plum-soft);
-            font-size: 0.94rem;
-            line-height: 1.55;
+        /* Teachers */
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 680px;
+            margin: 0 auto;
         }
 
-        @media (max-width:700px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .about-lead {
-                flex-direction: column;
-                text-align: center;
-                padding: 32px 26px;
-            }
-        }
-
-        /* ---------- Skills ---------- */
-        .skills-card {
-            padding: 36px 34px 38px;
+        .teacher-card {
             display: flex;
-            flex-direction: column;
-            gap: 26px;
+            align-items: center;
+            gap: 22px;
+            text-align: left;
+            padding: 30px;
+        }
+
+        .teacher-card .photo-slot {
+            width: 96px;
+            height: 96px;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .teacher-badge {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--rose-gold-d);
+            background: var(--blush);
+            padding: 5px 14px;
+            border-radius: 100px;
+        }
+
+        /* Projects */
+        .projects {
+            background: linear-gradient(180deg, var(--cream), var(--sand) 55%, var(--cream));
+        }
+
+        .projects .blob-e {
+            width: 400px;
+            height: 400px;
+            background: var(--lavender);
+            top: -10%;
+            left: -160px;
+        }
+
+        .project-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease;
+            text-align: left;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-card .photo-slot {
+            width: 100%;
+            height: 190px;
+            border-radius: 0;
+        }
+
+        .project-card .photo-slot .ph-icon {
+            width: 14%;
+            height: 14%;
+        }
+
+        .project-body {
+            padding: 26px;
+        }
+
+        .project-body h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--plum);
+            margin-bottom: 8px;
+        }
+
+        .project-body p {
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+            line-height: 1.65;
+            margin-bottom: 20px;
+        }
+
+        .project-num {
+            font-family: var(--font-display);
+            font-style: italic;
+            color: var(--rose-gold-d);
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        /* Skills */
+        .skills-wrap {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            max-width: 720px;
+            margin: 0 auto;
         }
 
         .skill-row {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 22px 26px;
+            box-shadow: var(--shadow-card);
         }
 
         .skill-top {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            align-items: baseline;
+            margin-bottom: 12px;
         }
 
-        .skill-name {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .skill-top .name {
             font-weight: 700;
+            color: var(--plum);
             font-size: 1rem;
         }
 
-        .skill-name .tag {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: #fff;
-            flex-shrink: 0;
+        .skill-top .pct {
+            font-size: 0.85rem;
+            color: var(--rose-gold-d);
+            font-weight: 700;
         }
 
-        .skill-pct {
-            font-family: 'Fraunces', serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--pink-deep);
-        }
-
-        .skill-track {
+        .skill-bar {
             width: 100%;
-            height: 12px;
+            height: 9px;
             border-radius: 100px;
-            background: var(--cream);
-            box-shadow: inset 0 1px 3px rgba(58, 42, 77, 0.12);
+            background: var(--sand);
             overflow: hidden;
         }
 
         .skill-fill {
             height: 100%;
-            border-radius: 100px;
             width: 0%;
+            border-radius: 100px;
+            background: linear-gradient(90deg, var(--blush-deep), var(--rose-gold-d));
             transition: width 1.4s cubic-bezier(.2, .8, .2, 1);
-            position: relative;
         }
 
-        .skill-fill::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), transparent);
+        .skill-row.in-view .skill-fill {
+            width: var(--target-width);
         }
 
-        .skill-note {
-            font-size: 0.82rem;
-            color: var(--plum-soft);
-        }
-
-        /* ---------- Family ---------- */
-        .family-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        .person-card {
-            padding: 30px 26px 32px;
+        /* Contact */
+        .contact {
+            background: linear-gradient(160deg, var(--plum) 0%, #4A3550 100%);
+            color: var(--cream);
             text-align: center;
-            position: relative;
         }
 
-        .avatar {
+        .contact .blob-f {
+            width: 420px;
+            height: 420px;
+            background: rgba(233, 224, 245, 0.18);
+            top: -160px;
+            right: -140px;
+            opacity: 1;
+        }
+
+        .contact .blob-g {
+            width: 340px;
+            height: 340px;
+            background: rgba(248, 222, 228, 0.15);
+            bottom: -140px;
+            left: -120px;
+            opacity: 1;
+        }
+
+        .contact-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .contact .eyebrow {
+            color: var(--blush);
+        }
+
+        .contact .eyebrow::before {
+            background: var(--blush);
+        }
+
+        .contact .section-title {
+            color: var(--cream);
+        }
+
+        .contact-sub {
+            color: rgba(255, 251, 248, 0.72);
+            font-size: 1.02rem;
+            line-height: 1.75;
+            margin-bottom: 44px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-lg);
+            padding: 44px 36px;
+            backdrop-filter: blur(6px);
+        }
+
+        .contact-photo {
             width: 96px;
             height: 96px;
-            border-radius: 50%;
-            margin: 0 auto 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Fraunces', serif;
-            font-size: 2rem;
-            font-weight: 600;
-            color: #fff;
-            position: relative;
+            margin: 0 auto 20px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
         }
 
-        .avatar::after {
-            content: '';
-            position: absolute;
-            inset: -6px;
-            border-radius: 50%;
-            border: 2px dashed rgba(183, 155, 240, 0.35);
+        .contact-photo .ph-icon {
+            color: rgba(255, 251, 248, 0.6);
         }
 
-        .person-card h3 {
-            font-size: 1.15rem;
-            margin-bottom: 4px;
-        }
-
-        .person-role {
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--pink-deep);
-            margin-bottom: 10px;
-        }
-
-        .person-card p {
-            color: var(--plum-soft);
-            font-size: 0.92rem;
-            line-height: 1.55;
-        }
-
-        @media (max-width:800px) {
-            .family-grid {
-                grid-template-columns: 1fr;
-                max-width: 360px;
-                margin: 0 auto;
-            }
-        }
-
-        /* ---------- Classmates ---------- */
-        .mates-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-        }
-
-        .mate-card {
-            padding: 26px 20px;
-            text-align: center;
-            cursor: default;
-        }
-
-        .mate-card .avatar {
-            width: 72px;
-            height: 72px;
-            font-size: 1.5rem;
-            margin-bottom: 14px;
-        }
-
-        .mate-card h4 {
-            font-family: 'Fraunces', serif;
-            font-size: 1.02rem;
-            font-weight: 600;
+        .contact-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
             margin-bottom: 6px;
         }
 
-        .mate-card p {
-            font-size: 0.82rem;
-            color: var(--plum-soft);
-            line-height: 1.5;
-        }
-
-        .mate-card:hover .avatar {
-            transform: scale(1.08) rotate(-4deg);
-        }
-
-        .mate-card .avatar {
-            transition: transform .4s cubic-bezier(.2, .8, .2, 1);
-        }
-
-        @media (max-width:900px) {
-            .mates-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width:480px) {
-            .mates-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 12px;
-            }
-        }
-
-        /* ---------- Teachers ---------- */
-        .teachers-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 26px;
-        }
-
-        .teacher-card {
-            padding: 38px 32px;
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            background: linear-gradient(160deg, var(--white) 60%, var(--pink) 160%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .teacher-card::before {
-            content: '✦';
-            position: absolute;
-            top: 18px;
-            right: 22px;
-            font-size: 1.4rem;
-            color: var(--lilac-deep);
-            opacity: 0.6;
-        }
-
-        .teacher-card .avatar {
-            width: 88px;
-            height: 88px;
-            font-size: 1.9rem;
-            flex-shrink: 0;
-        }
-
-        .teacher-tag {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            background: var(--lilac);
-            color: var(--plum);
-            padding: 4px 12px;
-            border-radius: 100px;
-            margin-bottom: 8px;
-        }
-
-        .teacher-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 4px;
-        }
-
-        .teacher-card p {
-            color: var(--plum-soft);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width:750px) {
-            .teachers-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .teacher-card {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-
-        /* ---------- Projects ---------- */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 26px;
-        }
-
-        .project-card {
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-thumb {
-            height: 180px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .project-thumb span {
-            font-family: 'Fraunces', serif;
-            font-style: italic;
-            font-size: 1.6rem;
-            color: rgba(255, 255, 255, 0.92);
-            z-index: 1;
-        }
-
-        .project-thumb::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.35), transparent 60%);
-        }
-
-        .thumb-1 {
-            background: linear-gradient(135deg, #FFA8CE, #C9A6F5);
-        }
-
-        .thumb-2 {
-            background: linear-gradient(135deg, #FFC9A0, #FF9DC4);
-        }
-
-        .thumb-3 {
-            background: linear-gradient(135deg, #B79BF0, #8FC7E8);
-        }
-
-        .thumb-4 {
-            background: linear-gradient(135deg, #FFD9E7, #B79BF0);
-        }
-
-        .project-body {
-            padding: 26px 26px 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            flex: 1;
-        }
-
-        .project-tag {
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--pink-deep);
-        }
-
-        .project-card h3 {
-            font-size: 1.25rem;
-        }
-
-        .project-card p {
-            color: var(--plum-soft);
+        .contact-card .role {
+            color: rgba(255, 251, 248, 0.65);
             font-size: 0.92rem;
-            line-height: 1.55;
-            flex: 1;
+            margin-bottom: 26px;
+            display: block;
         }
 
-        .project-link {
-            margin-top: 8px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 700;
-            font-size: 0.88rem;
-            color: var(--plum);
-            padding: 11px 20px;
-            border-radius: 100px;
-            background: var(--peach);
-            align-self: flex-start;
-            transition: gap .3s ease, background .3s ease;
-        }
-
-        .project-link:hover {
-            gap: 13px;
-            background: var(--pink);
-        }
-
-        @media (max-width:750px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* ---------- Contact ---------- */
-        .contact-box {
-            background: linear-gradient(135deg, var(--plum) 0%, #5B4373 100%);
-            border-radius: var(--radius-lg);
-            padding: 64px 48px;
-            text-align: center;
-            color: #fff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-box::before,
-        .contact-box::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(50px);
-        }
-
-        .contact-box::before {
-            width: 220px;
-            height: 220px;
-            background: var(--pink-deep);
-            opacity: 0.35;
-            top: -60px;
-            left: -60px;
-        }
-
-        .contact-box::after {
-            width: 220px;
-            height: 220px;
-            background: var(--lilac-deep);
-            opacity: 0.35;
-            bottom: -60px;
-            right: -60px;
-        }
-
-        .contact-box h2 {
-            color: #fff;
-            font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-            margin-bottom: 14px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-box p {
-            color: rgba(255, 255, 255, 0.78);
-            max-width: 460px;
-            margin: 0 auto 30px;
-            line-height: 1.6;
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-actions {
+        .social-row {
             display: flex;
-            gap: 14px;
             justify-content: center;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 1;
+            gap: 16px;
+            margin-bottom: 32px;
         }
 
-        .contact-box .btn-primary {
-            background: #fff;
-            color: var(--plum);
-            box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.35);
+        .social-row a {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .3s ease, background .3s ease;
         }
 
-        .contact-box .btn-primary:hover {
-            background: var(--pink);
+        .social-row a:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-4px);
         }
 
-        .contact-box .btn-ghost {
-            background: rgba(255, 255, 255, 0.08);
-            color: #fff;
-            border-color: rgba(255, 255, 255, 0.25);
-        }
-
-        .contact-box .btn-ghost:hover {
-            background: rgba(255, 255, 255, 0.16);
+        .social-row svg {
+            width: 19px;
+            height: 19px;
+            stroke: var(--cream);
         }
 
         footer {
             text-align: center;
-            padding: 36px 24px 44px;
-            color: var(--plum-soft);
-            font-size: 0.85rem;
+            padding: 28px 0;
+            background: #46333F;
+            color: rgba(255, 251, 248, 0.5);
+            font-size: 0.82rem;
         }
 
-        footer em {
-            font-family: 'Fraunces', serif;
-            color: var(--plum);
-            font-style: italic;
+        footer span {
+            color: var(--blush);
+        }
+
+        /* ============ WAVE DIVIDERS ============ */
+        .wave {
+            position: absolute;
+            left: 0;
+            right: 0;
+            width: 100%;
+            line-height: 0;
+            z-index: 1;
+        }
+
+        .wave-top {
+            top: -1px;
+        }
+
+        .wave-bottom {
+            bottom: -1px;
+        }
+
+        .wave svg {
+            width: 100%;
+            height: 70px;
+            display: block;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 980px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-tagline {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-photo-wrap {
+                order: -1;
+            }
+
+            .hero-underline {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-photo {
+                margin: 0 auto;
+            }
+
+            .about-tags {
+                justify-content: center;
+            }
+
+            .family-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .group-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .teachers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-links {
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                background: var(--cream);
+                flex-direction: column;
+                padding: 20px 32px 30px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(199, 140, 160, 0.15);
+                transform: translateY(-130%);
+                opacity: 0;
+                transition: transform .35s ease, opacity .35s ease;
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            section {
+                padding: 90px 0;
+            }
+
+            .family-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+
+            .group-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .wrap {
+                padding: 0 22px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <nav class="nav-pill">
-            <a href="#home" class="nav-logo">Asila ✦</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Menyuni ochish"><span></span></button>
+    <!-- ============ NAV ============ -->
+    <header id="siteHeader">
+        <nav class="wrap">
+            <a href="#home" class="logo">Asila <span>Bozorova</span></a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#home" data-nav>Bosh sahifa</a></li>
-                <li><a href="#about" data-nav>Men haqimda</a></li>
-                <li><a href="#family" data-nav>Oilam</a></li>
-                <li><a href="#mates" data-nav>Guruhdoshlarim</a></li>
-                <li><a href="#teachers" data-nav>O'qituvchilarim</a></li>
-                <li><a href="#projects" data-nav>Saytlarim</a></li>
-                <li><a href="#contact" data-nav>Aloqa</a></li>
+                <li><a href="#home">Bosh sahifa</a></li>
+                <li><a href="#about">Men haqimda</a></li>
+                <li><a href="#family">Oilam</a></li>
+                <li><a href="#groupmates">Guruhdoshlarim</a></li>
+                <li><a href="#teachers">Ustozlarim</a></li>
+                <li><a href="#projects">Loyihalarim</a></li>
+                <li><a href="#skills">Ko‘nikmalar</a></li>
+                <li><a href="#contact">Bog‘lanish</a></li>
             </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Menyu">
+                <span></span><span></span><span></span>
+            </button>
         </nav>
     </header>
 
-    <!-- HERO -->
-    <section id="home" class="hero">
-        <div class="blob" style="width:420px;height:420px;background:var(--pink);top:-100px;left:-140px;"></div>
-        <div class="blob" style="width:360px;height:360px;background:var(--lilac);bottom:-120px;right:-100px;"></div>
-        <div class="section-inner hero-grid">
-            <div>
-                <div class="hero-kicker"><span class="dot">👩‍💻</span> O'quvchi · bo'lajak veb-dasturchi</div>
-                <h1>Salom, men <em>Asila</em> —<br>saytlarni jon bilan yarataman</h1>
-                <p>Dasturlashni o'rganaman va har bir loyihada kodga bo'lgan muhabbatim ortib boradi. Bu yerda — mening
-                    oilam, guruhdoshlarim, o'qituvchilarim va men yaratgan saytlar.</p>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+        <div class="blob blob-a"></div>
+        <div class="blob blob-b"></div>
+        <div class="wrap hero-grid">
+            <div class="hero-left reveal">
+                <span class="hero-eyebrow">Xush kelibsiz</span>
+                <h1 class="hero-name">Asila<br><em>Bozorova</em></h1>
+                <svg class="hero-underline" viewBox="0 0 150 10" fill="none">
+                    <path d="M2 7C30 2 60 2 75 5C90 8 120 8 148 3" stroke="url(#g1)" stroke-width="3"
+                        stroke-linecap="round" />
+                    <defs>
+                        <linearGradient id="g1" x1="0" y1="0" x2="150" y2="0">
+                            <stop stop-color="#C98CA0" />
+                            <stop offset="1" stop-color="#E9E0F5" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <p class="hero-tagline">Web dasturlashni o‘rganayotgan ijodkor va kelajakdagi web dasturchi.</p>
                 <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">Saytlarimni ko'rish →</a>
-                    <a href="#contact" class="btn btn-ghost">Men bilan bog'lanish</a>
+                    <a href="#about" class="btn btn-primary">Men haqimda</a>
+                    <a href="#projects" class="btn btn-ghost">Loyihalarim</a>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="hero-blob-wrap">
-                    <div class="morph"></div>
-                    <div class="hero-avatar">A</div>
-                    <div class="float-chip c1">💻 HTML · CSS · JS</div>
-                    <div class="float-chip c2">✨ 4 ta loyiha</div>
-                    <div class="float-chip c3">🌸 muhabbat bilan</div>
+            <div class="hero-photo-wrap reveal">
+                <div class="hero-photo-ring"></div>
+                <div class="photo-slot round hero-photo">
+                    <img class="ph-img" src="./IMG/photo_2026-08-18_20-30-24.jpg" alt="Asila Bozorova rasmi"
+                        onerror="this.style.display='none'">
+                    <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                        <circle cx="12" cy="13" r="3.6" />
+                        <path d="M8 6L9.5 3.5H14.5L16 6" />
+                    </svg>
+                </div>
+                <span class="hero-sparkle sparkle-1">✦ ijodkor</span>
+                <span class="hero-sparkle sparkle-2">✦ dasturchi</span>
+            </div>
+        </div>
+        <div class="scroll-cue"><span>Pastga</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+        <div class="blob blob-c"></div>
+        <div class="wrap about-grid">
+            <div class="reveal">
+                <div class="photo-slot soft about-photo">
+                    <img class="ph-img" src="./IMG/photo_2026-08-08_07-19-51.jpg" alt="Men haqimda rasm"
+                        onerror="this.style.display='none'">
+                    <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                        <circle cx="12" cy="13" r="3.6" />
+                        <path d="M8 6L9.5 3.5H14.5L16 6" />
+                    </svg>
+                </div>
+            </div>
+            <div class="about-text reveal">
+                <span class="eyebrow">Tanishuv</span>
+                <h2 class="section-title">Men haqimda</h2>
+                <p>Salom! Men Asila Bozorova — web dasturlash olamiga qiziqib, har kuni yangi narsalar o‘rganayotgan
+                    ijodkorman. Mening yo‘lim HTML bilan sahifalar tuzishdan boshlanib, CSS yordamida ularni
+                    jonlantirishga, so‘ngra JavaScript orqali interaktiv qilishga davom etmoqda.</p>
+                <p>Men uchun kod yozish — bu shunchaki texnik jarayon emas, balki g‘oyalarni chiroyli va foydali shaklga
+                    aylantirish san’ati. Har bir loyiha meni yangi bilim va tajribaga yetaklaydi, men esa bu yo‘ldan
+                    zavq bilan yuraman.</p>
+                <div class="about-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Web dizayn</span><span>Git &amp;
+                        GitHub</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about">
-        <div class="section-inner">
-            <div class="eyebrow reveal">Men haqimda</div>
-            <h2 class="section-title reveal">Men kimman va nima bilan shug'ullanaman</h2>
-            <p class="section-desc reveal">Dasturlashdagi yo'lim haqida qisqacha va aniq.</p>
-
-            <div class="about-grid">
-                <div class="about-lead card reveal">
-                    <div class="badge">🌷</div>
-                    <p>Men dasturlash va sayt yaratishni o'rganayotgan o'quvchiman. Menga g'oyalarni chiroyli, jonli
-                        interfeyslarga aylantirish yoqadi — HTML ning birinchi qatoridan tayyor, ishlaydigan saytgacha.
-                    </p>
-                </div>
-
-                <div class="about-item card reveal">
-                    <div class="icon">📚</div>
-                    <h3>O'rganaman va mashq qilaman</h3>
-                    <p>HTML, CSS va JavaScript'ni o'rganaman, verstka bilan shug'ullanaman va har bir loyihani
-                        avvalgisidan yaxshiroq qilishga harakat qilaman.</p>
-                </div>
-                <div class="about-item card reveal">
-                    <div class="icon">🎨</div>
-                    <h3>Chiroyli dizaynni yaxshi ko'raman</h3>
-                    <p>Men uchun sayt nafaqat ishlaydigan, balki ko'zga yoqimli bo'lishi ham muhim — nozik detallar va
-                        yumshoq ranglar bilan.</p>
-                </div>
-                <div class="about-item card reveal">
-                    <div class="icon">🚀</div>
-                    <h3>Oxirigacha yetkazaman</h3>
-                    <p>«Saytlarim» bo'limidagi har bir loyiha — g'oyadan tayyor natijagacha bo'lgan haqiqiy ish.</p>
-                </div>
-                <div class="about-item card reveal">
-                    <div class="icon">💬</div>
-                    <h3>Muloqotga ochiqman</h3>
-                    <p>Boshqalardan o'rganishni, o'z rivojlanishim haqida gapirishni va ishlarim bo'yicha fikr olishni
-                        yaxshi ko'raman.</p>
-                </div>
-
-                <div class="skills-card card reveal" style="grid-column:1 / -1;" id="skillsCard">
-                    <div>
-                        <h3 style="font-size:1.2rem; margin-bottom:4px;">Ko'nikmalarim</h3>
-                        <p style="color:var(--plum-soft); font-size:0.92rem;">Hozirgi bosqichda qay darajada
-                            bilishimning halol ko'rsatkichi.</p>
-                    </div>
-
-                    <div class="skill-row">
-                        <div class="skill-top">
-                            <div class="skill-name"><span class="tag"
-                                    style="background:linear-gradient(135deg,#FF9DC4,#FFC9A0);">H</span> HTML</div>
-                            <div class="skill-pct">100%</div>
-                        </div>
-                        <div class="skill-track">
-                            <div class="skill-fill" data-pct="100"
-                                style="background:linear-gradient(90deg,#FF9DC4,#FFC9A0);"></div>
-                        </div>
-                        <div class="skill-note">Sahifa tuzilishi va semantik teglarni erkin quraman.</div>
-                    </div>
-
-                    <div class="skill-row">
-                        <div class="skill-top">
-                            <div class="skill-name"><span class="tag"
-                                    style="background:linear-gradient(135deg,#B79BF0,#8FC7E8);">C</span> CSS</div>
-                            <div class="skill-pct">70%</div>
-                        </div>
-                        <div class="skill-track">
-                            <div class="skill-fill" data-pct="70"
-                                style="background:linear-gradient(90deg,#B79BF0,#8FC7E8);"></div>
-                        </div>
-                        <div class="skill-note">Uslublashtirish va moslashuvchan (responsive) dizaynni o'rganish
-                            jarayonida.</div>
-                    </div>
-
-                    <div class="skill-row">
-                        <div class="skill-top">
-                            <div class="skill-name"><span class="tag"
-                                    style="background:linear-gradient(135deg,#B7B7C4,#8E8E9E);">J</span> JavaScript
-                            </div>
-                            <div class="skill-pct">0%</div>
-                        </div>
-                        <div class="skill-track">
-                            <div class="skill-fill" data-pct="0"
-                                style="background:linear-gradient(90deg,#B7B7C4,#8E8E9E);"></div>
-                        </div>
-                        <div class="skill-note">Hali o'rganishni boshlamadim — navbatdagi qadamim shu bo'ladi.</div>
-                    </div>
-                </div>
+    <!-- ============ FAMILY ============ -->
+    <section class="family" id="family">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <span class="eyebrow">Qadrdonlarim</span>
+                <h2 class="section-title">Mening oilam</h2>
+                <p class="section-sub">Har doim yonimda bo‘lgan, meni qo‘llab-quvvatlaydigan eng qadrli insonlarim.</p>
             </div>
-        </div>
-    </section>
-
-    <!-- FAMILY -->
-    <section id="family">
-        <div class="blob" style="width:340px;height:340px;background:var(--peach);top:20%;right:-140px;"></div>
-        <div class="section-inner">
-            <div class="eyebrow reveal">Mening tayanchim</div>
-            <h2 class="section-title reveal">Oilam</h2>
-            <p class="section-desc reveal">Har doim yonimda bo'lib, meni qo'llab-quvvatlaydigan uch inson.</p>
-
             <div class="family-grid reveal-stagger">
-                <div class="person-card card reveal" style="--i:0">
-                    <div class="avatar" style="background:linear-gradient(135deg,#B79BF0,#8FC7E8);">D</div>
+                <div class="card stagger-item">
+                    <div class="photo-slot round">
+                        <img class="ph-img" src="./IMG/photo_2026-08-08_07-32-58.jpg" alt="Dadam rasmi"
+                            onerror="this.style.display='none'">
+                        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg>
+                    </div>
                     <h3>Dadam</h3>
-                    <div class="person-role">Oilaning tayanchi</div>
-                    <p>Har doim mening qiziqishlarimni qo'llab-quvvatlaydi va yangi narsalardan qo'rqmaslikni o'rgatadi.
-                    </p>
+                    <p class="desc">Mening hayotimdagi eng katta tayanch va donolik manbayim.</p>
                 </div>
-                <div class="person-card card reveal" style="--i:1">
-                    <div class="avatar" style="background:linear-gradient(135deg,#FF9DC4,#FFC9A0);">O</div>
+                <div class="card stagger-item">
+                    <div class="photo-slot round">
+                        <img class="ph-img" src="./IMG/photo_2026-08-08_07-32-54.jpg" alt="Oyim rasmi"
+                            onerror="this.style.display='none'">
+                        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg>
+                    </div>
                     <h3>Oyim</h3>
-                    <div class="person-role">Uyning yuragi</div>
-                    <p>Hayotimdagi eng mehribon inson, har doim menga ishonadi va ilhomlantiradi.</p>
+                    <p class="desc">Mehr-shafqat va sabr timsoli, yuragimdagi eng iliq inson.</p>
                 </div>
-                <div class="person-card card reveal" style="--i:2">
-                    <div class="avatar" style="background:linear-gradient(135deg,#FFD9E7,#B79BF0);">U</div>
+                <div class="card stagger-item">
+                    <div class="photo-slot round">
+                        <img class="ph-img" src="./IMG/photo_2026-08-08_07-33-03.jpg" alt="Ukam rasmi"
+                            onerror="this.style.display='none'">
+                        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg>
+                    </div>
                     <h3>Ukam</h3>
-                    <div class="person-role">Mening quvnoq ilhomim</div>
-                    <p>Oiladagi eng quvnoq a'zo — u bilan birga hech qanday kech zerikarli o'tmaydi.</p>
+                    <p class="desc">Eng yaqin do‘stim va uydagi eng quvnoq kayfiyat manbayi.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CLASSMATES -->
-    <section id="mates">
-        <div class="section-inner">
-            <div class="eyebrow reveal">Mening guruhim</div>
-            <h2 class="section-title reveal">Guruhdoshlarim</h2>
-            <p class="section-desc reveal">Birga o'qiydigan, kod haqida bahslashadigan va birga o'sadigan sakkiz kishi.
-            </p>
-
-            <div class="mates-grid reveal-stagger" id="matesGrid"></div>
+    <!-- ============ GROUPMATES ============ -->
+    <section class="groupmates" id="groupmates">
+        <div class="blob blob-d"></div>
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <span class="eyebrow">Birga o‘qiymiz</span>
+                <h2 class="section-title">Mening guruhdoshlarim</h2>
+                <p class="section-sub">Ta’lim yo‘limda birga qadam tashlayotgan ajoyib guruhdoshlarim.</p>
+            </div>
+            <div class="group-grid reveal-stagger">
+                <div class="card stagger-item">
+                    <div class="photo-slot round"><img class="ph-img" src="./IMG/photo_2026-08-18_08-05-59.jpg"
+                            alt="Elyor rasmi" onerror="this.style.display='none'"><svg class="ph-icon"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg></div>
+                    <h3>Elyor</h3>
+                    <p class="desc">Faol va hazilkash guruhdoshim.</p>
+                </div>
+                <div class="card stagger-item">
+                    <div class="photo-slot round"><img class="ph-img" src="./IMG/photo_2026-08-18_08-05-58 (2).jpg"
+                            alt="Muhammad rasmi" onerror="this.style.display='none'"><svg class="ph-icon"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg></div>
+                    <h3>Muhammad</h3>
+                    <p class="desc">Mas’uliyatli va yordamga tayyor.</p>
+                </div>
+                <div class="card stagger-item">
+                    <div class="photo-slot round"><img class="ph-img" src="./IMG/photo_2026-08-18_08-05-56.jpg"
+                            alt="Mustafo rasmi" onerror="this.style.display='none'"><svg class="ph-icon"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg></div>
+                    <h3>Mustafo</h3>
+                    <p class="desc">Sokin, lekin g‘oyalarga boy.</p>
+                </div>
+                <div class="card stagger-item">
+                    <div class="photo-slot round"><img class="ph-img" src="./IMG/photo_2026-08-18_08-05-57.jpg"
+                            alt="Bilol rasmi" onerror="this.style.display='none'"><svg class="ph-icon"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg></div>
+                    <h3>Bilol</h3>
+                    <p class="desc">Guruhning eng qiziquvchan a’zosi.</p>
+                </div>
+                <div class="card stagger-item">
+                    <div class="photo-slot round"><img class="ph-img" src="./IMG/photo_2026-08-18_08-05-55.jpg"
+                            alt="Diyor rasmi" onerror="this.style.display='none'"><svg class="ph-icon"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg></div>
+                    <h3>Diyor</h3>
+                    <p class="desc">Har doim yordam berishga shay.</p>
+                </div>
+                <div class="card stagger-item">
+                    <div class="photo-slot round"><img class="ph-img" src="./IMG/photo_2026-08-18_08-05-57 (2).jpg"
+                            alt="Oybek rasmi" onerror="this.style.display='none'"><svg class="ph-icon"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg></div>
+                    <h3>Oybek</h3>
+                    <p class="desc">Tinch tabiatli va bilimga chanqoq.</p>
+                </div>
+                <div class="card stagger-item">
+                    <div class="photo-slot round"><img class="ph-img" src="./IMG/photo_2026-08-18_08-05-58.jpg"
+                            alt="Shoxrux rasmi" onerror="this.style.display='none'"><svg class="ph-icon"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg></div>
+                    <h3>Shoxrux</h3>
+                    <p class="desc">Guruhning eng faol va tirishqoq a’zosi.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- TEACHERS -->
-    <section id="teachers">
-        <div class="blob" style="width:320px;height:320px;background:var(--lilac);top:-60px;left:-140px;"></div>
-        <div class="section-inner">
-            <div class="eyebrow reveal">Minnatdorchilik bilan</div>
-            <h2 class="section-title reveal">O'qituvchilarim</h2>
-            <p class="section-desc reveal">Meni yo'naltirayotgan va bilimlarini ulashayotgan insonlar.</p>
-
-            <div class="teachers-grid">
-                <div class="teacher-card card reveal">
-                    <div class="avatar" style="background:linear-gradient(135deg,#FF9DC4,#B79BF0);">Sh</div>
+    <!-- ============ TEACHERS ============ -->
+    <section class="teachers" id="teachers">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <span class="eyebrow">Minnatdorchilik</span>
+                <h2 class="section-title">Ustozlarim</h2>
+                <p class="section-sub">Bilim va tajribalarini ayamay ulashgan qadrli murabbiylarim.</p>
+            </div>
+            <div class="teachers-grid reveal-stagger">
+                <div class="card teacher-card stagger-item">
+                    <div class="photo-slot round"><img class="ph-img" src="./IMG/photo_2026-08-20_07-48-40.jpg"
+                            alt="Shakirova Mihinur rasmi" onerror="this.style.display='none'"><svg class="ph-icon"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg></div>
                     <div>
-                        <span class="teacher-tag">Mening o'qituvchim</span>
                         <h3>Shakirova Mohinur</h3>
-                        <p>Fanni tushunishimga yordam beradi va har doim sabr bilan, mehr bilan tushuntiradi.</p>
+                        <span class="teacher-badge">Ustozim</span>
                     </div>
                 </div>
-                <div class="teacher-card card reveal">
-                    <div class="avatar" style="background:linear-gradient(135deg,#8FC7E8,#B79BF0);">M</div>
+                <div class="card teacher-card stagger-item">
+                    <div class="photo-slot round"><img class="ph-img" src="./IMG/IMG_0037.JPG"
+                            alt="Muhammadqul Xurboyev rasmi" onerror="this.style.display='none'"><svg class="ph-icon"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                            <circle cx="12" cy="13" r="3.6" />
+                            <path d="M8 6L9.5 3.5H14.5L16 6" />
+                        </svg></div>
                     <div>
-                        <span class="teacher-tag">Mening o'qituvchim</span>
                         <h3>Muhammadqul Xurboyev</h3>
-                        <p>Menga dasturlashni o'rgatadi va tobora murakkabroq loyihalar yaratishga ilhomlantiradi.</p>
+                        <span class="teacher-badge">Ustozim</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-        <div class="section-inner">
-            <div class="eyebrow reveal">Portfolio</div>
-            <h2 class="section-title reveal">Saytlarim</h2>
-            <p class="section-desc reveal">O'zim g'oyadan tayyor saytgacha yaratgan to'rtta loyiha.</p>
-
-            <div class="projects-grid">
-                <div class="project-card card reveal">
-                    <div class="project-thumb thumb-1"><span>Loyiha 01</span></div>
+    <!-- ============ PROJECTS ============ -->
+    <section class="projects" id="projects">
+        <div class="blob blob-e"></div>
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <span class="eyebrow">Amaliyot</span>
+                <h2 class="section-title">Mening loyihalarim</h2>
+                <p class="section-sub">O‘rganganlarimni amalda qo‘llab yaratgan kichik veb-loyihalarim.</p>
+            </div>
+            <div class="project-grid reveal-stagger">
+                <div class="project-card stagger-item">
+                    <div class="photo-slot"><img class="ph-img" src="" alt="Loyiha 1 rasmi"
+                            onerror="this.style.display='none'"><svg class="ph-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.3">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="M3 15l4.5-4.5 3 3L16 8l5 5" />
+                            <circle cx="8" cy="9" r="1.4" />
+                        </svg></div>
                     <div class="project-body">
-                        <div class="project-tag">Shaxsiy sayt</div>
-                        <h3>Mini-portfolio</h3>
-                        <p>Mening birinchi tanishuv saytim — sodda, ozoda va to'liq moslashuvchan.</p>
-                        <a href="  https://beamish-dasik-4d84e5.netlify.app/" target="_blank"
-                            class="project-link">Saytni ko'rish →</a>
+                        <span class="project-num">Loyiha — 01</span>
+                        <h3>Landing sahifa</h3>
+                        <p>HTML va CSS asosida yaratilgan zamonaviy va toza dizaynli tanishtiruv sahifasi.</p>
+                        <a href="#" class="btn btn-ghost btn-small">Saytni ko‘rish</a>
                     </div>
                 </div>
-                <div class="project-card card reveal">
-                    <div class="project-thumb thumb-2"><span>Loyiha 02</span></div>
+                <div class="project-card stagger-item">
+                    <div class="photo-slot"><img class="ph-img" src="" alt="Loyiha 2 rasmi"
+                            onerror="this.style.display='none'"><svg class="ph-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.3">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="M3 15l4.5-4.5 3 3L16 8l5 5" />
+                            <circle cx="8" cy="9" r="1.4" />
+                        </svg></div>
                     <div class="project-body">
-                        <div class="project-tag">Lending</div>
-                        <h3>Iliq kafe</h3>
-                        <p>Menyu, galereya va stol band qilish shakli bo'lgan kafe uchun bir sahifali sayt.</p>
-                        <a href="https://cute-dieffenbachia-567c61.netlify.app/" target="_blank"
-                            class="project-link">Saytni ko'rish
-                            →</a>
+                        <span class="project-num">Loyiha — 02</span>
+                        <h3>Portfolio sahifa</h3>
+                        <p>JavaScript bilan boyitilgan, interaktiv animatsiyalarga ega shaxsiy sahifa.</p>
+                        <a target="_blank" href="https://beamish-dasik-4d84e5.netlify.app/"
+                            class="btn btn-ghost btn-small">Saytni
+                            ko‘rish</a>
                     </div>
                 </div>
-                <div class="project-card card reveal">
-                    <div class="project-thumb thumb-3"><span>Loyiha 03</span></div>
+                <div class="project-card stagger-item">
+                    <div class="photo-slot"><img class="ph-img" src="" alt="Loyiha 3 rasmi"
+                            onerror="this.style.display='none'"><svg class="ph-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.3">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="M3 15l4.5-4.5 3 3L16 8l5 5" />
+                            <circle cx="8" cy="9" r="1.4" />
+                        </svg></div>
                     <div class="project-body">
-                        <div class="project-tag">Interaktiv</div>
-                        <h3>«Krestiki-nolik» o'yini</h3>
-                        <p>Animatsiyalar va g'alabalar hisobi bilan JavaScript'dagi kichik brauzer o'yini.</p>
-                        <a href="#" class="project-link">Saytni ko'rish →</a>
+                        <span class="project-num">Loyiha — 03</span>
+                        <h3>Onlayn do‘kon dizayni</h3>
+                        <p>Mahsulotlar katalogi va savat funksiyasi bilan tuzilgan sinov loyihasi.</p>
+                        <atarget="_blank" href="https://cute-dieffenbachia-567c61.netlify.app/"
+                            class="btn btn-ghost btn-small">Saytni
+                            ko‘rish</atarget=>
                     </div>
                 </div>
-                <div class="project-card card reveal">
-                    <div class="project-thumb thumb-4"><span>Loyiha 04</span></div>
+                <div class="project-card stagger-item">
+                    <div class="photo-slot"><img class="ph-img" src="" alt="Loyiha 4 rasmi"
+                            onerror="this.style.display='none'"><svg class="ph-icon" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.3">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="M3 15l4.5-4.5 3 3L16 8l5 5" />
+                            <circle cx="8" cy="9" r="1.4" />
+                        </svg></div>
                     <div class="project-body">
-                        <div class="project-tag">Veb-ilova</div>
-                        <h3>Vazifalar rejalashtiruvchisi</h3>
-                        <p>Vazifalarni saqlash va bajarilganda yoqimli animatsiya bilan sodda to-do ro'yxati.</p>
-                        <a href="#" class="project-link">Saytni ko'rish →</a>
+                        <span class="project-num">Loyiha — 04</span>
+                        <h3>Blog sahifasi</h3>
+                        <p>Maqolalarni chiroyli va qulay tarzda joylashtirish uchun yaratilgan sahifa.</p>
+                        <a href="#" class="btn btn-ghost btn-small">Saytni ko‘rish</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact">
-        <div class="section-inner">
-            <div class="contact-box reveal">
-                <h2>Keling, birgalikda chiroyli narsa yarataylik</h2>
-                <p>Yangi loyihalar, amaliyot va kod hamda dizayn haqida yoqimli suhbatga ochiqman.</p>
-                <div class="contact-actions">
-                    <a href="mailto:asila.bozorova@example.com" class="btn btn-primary">Men bilan bog'lanish ✉</a>
-                    <a href="#home" class="btn btn-ghost">Yuqoriga ↑</a>
+    <!-- ============ SKILLS ============ -->
+    <section class="skills" id="skills">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <span class="eyebrow">Malaka</span>
+                <h2 class="section-title">Mening ko‘nikmalarim</h2>
+                <p class="section-sub">Hozirgacha o‘rganib, mustahkamlab kelayotgan asosiy texnik ko‘nikmalarim.</p>
+            </div>
+            <div class="skills-wrap">
+                <div class="skill-row reveal" style="--target-width:88%">
+                    <div class="skill-top"><span class="name">HTML</span><span class="pct">88%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill"></div>
+                    </div>
                 </div>
+                <div class="skill-row reveal" style="--target-width:82%">
+                    <div class="skill-top"><span class="name">CSS</span><span class="pct">82%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-row reveal" style="--target-width:0%">
+                    <div class="skill-top"><span class="name">JavaScript</span><span class="pct">0%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-row reveal" style="--target-width:75%">
+                    <div class="skill-top"><span class="name">Web dizayn</span><span class="pct">75%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-row reveal" style="--target-width:65%">
+                    <div class="skill-top"><span class="name">Git va GitHub</span><span class="pct">65%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+        <div class="blob blob-f"></div>
+        <div class="blob blob-g"></div>
+        <div class="wrap contact-inner">
+            <div class="reveal">
+                <span class="eyebrow">Aloqa</span>
+                <h2 class="section-title">Men bilan bog‘laning</h2>
+                <p class="contact-sub">Savol, taklif yoki hamkorlik uchun quyidagi tarmoqlar orqali murojaat qiling.</p>
+            </div>
+            <div class="contact-card reveal">
+                <div class="photo-slot round contact-photo">
+                    <img class="ph-img" src="" alt="Asila Bozorova rasmi" onerror="this.style.display='none'">
+                    <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="3" y="6" width="18" height="14" rx="2.5" />
+                        <circle cx="12" cy="13" r="3.6" />
+                        <path d="M8 6L9.5 3.5H14.5L16 6" />
+                    </svg>
+                </div>
+                <h3>Asila Bozorova</h3>
+                <span class="role">Web dasturlashni o‘rganuvchi</span>
+                <div class="social-row">
+                    <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 4L3 11l6 2.5M21 4L15 20l-6-6.5M21 4L9 13.5" />
+                        </svg></a>
+                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.2" cy="6.8" r="1" />
+                        </svg></a>
+                    <a href="#" aria-label="Gmail"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="M3 6.5L12 13l9-6.5" />
+                        </svg></a>
+                    <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.6 2.8 5.5 3.1 5.5 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                        </svg></a>
+                </div>
+                <a href="#" class="btn btn-primary">Bog‘lanish</a>
             </div>
         </div>
     </section>
 
     <footer>
-        <em>Muhabbat</em> va bir chimdim kod bilan yaratildi · © 2026 Asila Bozorova
+        © 2026 <span>Asila Bozorova</span> — barcha huquqlar himoyalangan
     </footer>
 
     <script>
-        // ---------- classmates data & render ----------
-        const classmates = [
-            { name: "Elyor", role: "JS'ni hammadan yaxshi biladi" },
-            { name: "Muhammad", role: "Verstka ustasi" },
-            { name: "Mustafo", role: "Xatolarni tuzatishda har doim yordam beradi" },
-            { name: "Bilol", role: "Toza kodni yaxshi ko'radi" },
-            { name: "Diyor", role: "Guruhning jon-jigari" },
-            { name: "Fayzullox", role: "Dizayn muxlisi" },
-            { name: "Oybek", role: "Yangi narsalarni tez o'rganadi" },
-            { name: "Shoxrux", role: "Sabrli va e'tiborli" },
-        ];
-        const grad = [
-            "linear-gradient(135deg,#FFA8CE,#B79BF0)",
-            "linear-gradient(135deg,#8FC7E8,#B79BF0)",
-            "linear-gradient(135deg,#FFC9A0,#FF9DC4)",
-            "linear-gradient(135deg,#B79BF0,#FFD9E7)",
-            "linear-gradient(135deg,#FF9DC4,#8FC7E8)",
-            "linear-gradient(135deg,#FFD9E7,#8FC7E8)",
-            "linear-gradient(135deg,#C9A6F5,#FFC9A0)",
-            "linear-gradient(135deg,#8FC7E8,#FFA8CE)"
-        ];
-        const grid = document.getElementById('matesGrid');
-        classmates.forEach((m, i) => {
-            const el = document.createElement('div');
-            el.className = 'mate-card card reveal';
-            el.style.setProperty('--i', i);
-            el.innerHTML = `
-      <div class="avatar" style="background:${grad[i % grad.length]}">${m.name[0]}</div>
-      <h4>${m.name}</h4>
-      <p>${m.role}</p>
-    `;
-            grid.appendChild(el);
+        // ---- Nav scroll shadow ----
+        const header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 20);
         });
 
-        // ---------- skill bars animation ----------
-        const skillsCard = document.getElementById('skillsCard');
-        if (skillsCard) {
-            const fills = skillsCard.querySelectorAll('.skill-fill');
-            const skillsIO = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        fills.forEach(f => f.style.width = f.dataset.pct + '%');
-                        skillsIO.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.3 });
-            skillsIO.observe(skillsCard);
-        }
-
-        // ---------- mobile nav toggle ----------
+        // ---- Mobile nav toggle ----
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.getElementById('navLinks');
-        navToggle.addEventListener('click', () => {
-            navToggle.classList.toggle('open');
-            navLinks.classList.toggle('open');
-        });
-        navLinks.querySelectorAll('a').forEach(a => {
-            a.addEventListener('click', () => {
-                navToggle.classList.remove('open');
-                navLinks.classList.remove('open');
-            });
-        });
+        navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-        // ---------- active nav link on scroll ----------
-        const navAnchors = document.querySelectorAll('[data-nav]');
-        const sections = [...navAnchors].map(a => document.querySelector(a.getAttribute('href')));
-        const setActive = () => {
-            let current = sections[0];
-            const y = window.scrollY + window.innerHeight * 0.35;
-            sections.forEach(s => { if (s && s.offsetTop <= y) current = s; });
-            navAnchors.forEach(a => {
-                a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
-            });
-        };
-        window.addEventListener('scroll', setActive, { passive: true });
-        setActive();
-
-        // ---------- scroll reveal ----------
-        const revealEls = document.querySelectorAll('.reveal');
+        // ---- Scroll reveal ----
+        const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
         const io = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('in');
-                    io.unobserve(entry.target);
+                    entry.target.classList.add('in-view');
                 }
             });
-        }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+        }, { threshold: 0.15 });
         revealEls.forEach(el => io.observe(el));
+
+        // ---- Skill bar fill ----
+        const skillRows = document.querySelectorAll('.skill-row');
+        const skillIO = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('in-view');
+            });
+        }, { threshold: 0.4 });
+        skillRows.forEach(el => skillIO.observe(el));
     </script>
 
 </body>
